@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CalendarLab</string>
+
+    <!-- DateTimeFormatter 패턴 -->
+    <string name="calendar_month_title_pattern">yyyy.MM</string>
+    <string name="calendar_selected_date_pattern">M월 d일 EEEE</string>
+
+    <string name="calendar_today">오늘</string>
+    <string name="calendar_previous">이전</string>
+    <string name="calendar_next">다음</string>
+    <string name="calendar_schedule_count">일정 %1$d개</string>
+    <string name="calendar_schedule_empty">등록된 일정이 없어요</string>
+
+    <string name="schedule_type_academic">학사</string>
+    <string name="schedule_type_course">수강</string>
+    <string name="schedule_type_personal">개인</string>
+</resources>

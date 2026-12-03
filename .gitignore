@@ -1,0 +1,29 @@
+# Gradle
+.gradle/
+build/
+
+# 로컬 설정 (SDK 경로 등 사람마다 다른 값)
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Kotlin
+.kotlin/
+
+# 빌드 산출물
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# 서명 키
+*.jks
+*.keystore
+
+# macOS
+.DS_Store
