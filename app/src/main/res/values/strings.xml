@@ -4,15 +4,36 @@
 
     <!-- DateTimeFormatter 패턴 -->
     <string name="calendar_month_title_pattern">yyyy.MM</string>
-    <string name="calendar_selected_date_pattern">M월 d일 EEEE</string>
+    <string name="calendar_panel_date_pattern">M.d</string>
+    <string name="calendar_panel_weekday_pattern">(E)</string>
+    <string name="calendar_form_date_pattern">yyyy.MM.dd (E)</string>
 
     <string name="calendar_today">오늘</string>
     <string name="calendar_previous">이전</string>
     <string name="calendar_next">다음</string>
-    <string name="calendar_schedule_count">일정 %1$d개</string>
+    <string name="calendar_pick_month">날짜로 이동</string>
     <string name="calendar_schedule_empty">등록된 일정이 없어요</string>
 
     <string name="schedule_type_academic">학사</string>
-    <string name="schedule_type_course">수강</string>
     <string name="schedule_type_personal">개인</string>
+    <string name="schedule_filter_all">전체</string>
+    <string name="schedule_filter_academic">학사 일정</string>
+    <string name="schedule_filter_personal">개인 일정</string>
+    <string name="schedule_academic_admission">입시</string>
+    <string name="schedule_academic_school">학교</string>
+    <string name="schedule_more">더보기</string>
+    <string name="schedule_delete">삭제</string>
+
+    <string name="schedule_register">일정 등록</string>
+    <string name="schedule_register_title_label">일정명</string>
+    <string name="schedule_register_title_hint">예) 수학 모의고사 문제 풀기</string>
+    <string name="schedule_register_date_label">날짜</string>
+    <string name="schedule_register_alarm_label">알림</string>
+    <string name="schedule_alarm_same_day_9am">당일 오전 9시</string>
+    <string name="schedule_alarm_one_day_before">하루 전</string>
+    <string name="schedule_alarm_three_days_before">3일 전</string>
+
+    <string name="common_cancel">취소</string>
+    <string name="common_confirm">확인</string>
+    <string name="common_close">닫기</string>
 </resources>
