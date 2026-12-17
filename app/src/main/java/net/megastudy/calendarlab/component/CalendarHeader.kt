@@ -39,11 +39,15 @@ import java.util.Locale
 /**
  * 보고 있는 월과 이전·다음·오늘 이동 버튼. 이전·다음은 주간이면 한 주, 월간이면 한 달을 넘긴다.
  * 월 제목을 누르면 날짜를 골라 바로 이동한다.
+ *
+ * @param layoutToggleLabel 배치 전환 버튼에 쓸 글자. null이면 버튼을 보이지 않는다
  */
 @Composable
 fun CalendarHeader(
     modifier: Modifier = Modifier,
     month: YearMonth,
+    layoutToggleLabel: String? = null,
+    onLayoutToggleClick: () -> Unit = {},
     onTitleClick: () -> Unit,
     onPreviousClick: () -> Unit,
     onNextClick: () -> Unit,
@@ -89,6 +93,9 @@ fun CalendarHeader(
             onClick = onNextClick,
         ) { Text(text = "›", style = MaterialTheme.typography.titleLarge) }
         Spacer(modifier = Modifier.weight(1f))
+        if (layoutToggleLabel != null) {
+            TextButton(onClick = onLayoutToggleClick) { Text(layoutToggleLabel) }
+        }
         OutlinedButton(
             modifier = Modifier.padding(end = 8.dp),
             shape = CircleShape,

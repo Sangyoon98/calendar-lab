@@ -36,4 +36,6 @@
     <string name="common_cancel">취소</string>
     <string name="common_confirm">확인</string>
     <string name="common_close">닫기</string>
+    <string name="calendar_layout_split">좌우 배치</string>
+    <string name="calendar_layout_stacked">위아래 배치</string>
 </resources>

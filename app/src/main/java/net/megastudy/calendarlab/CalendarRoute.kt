@@ -5,6 +5,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -22,13 +25,17 @@ fun CalendarRoute(
     isLandscape: Boolean = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    // 태블릿 가로는 좌우 배치라 월간이 높이를 다 채운 채로 고정이고, 태블릿 세로는 월간과 아래 목록, 폰은 주간에서 시작한다.
+    val isTabletLandscape = isTablet && isLandscape
+    // 태블릿 가로에서 좌우 배치와 폰과 같은 위아래 배치를 버튼으로 오간다. 두 배치를 비교해 보려는 실험용이다.
+    var isSplitPreferred by rememberSaveable { mutableStateOf(true) }
+    val isSplitLayout = isTabletLandscape && isSplitPreferred
+    // 좌우 배치는 월간이 높이를 다 채운 채로 고정이고, 태블릿의 위아래 배치는 월간과 아래 목록, 폰은 주간에서 시작한다.
     val initialMode = when {
-        isTablet && isLandscape -> CalendarMode.Full
+        isSplitLayout -> CalendarMode.Full
         isTablet -> CalendarMode.Month
         else -> CalendarMode.Week
     }
-    // 태블릿을 돌리거나 폴더블을 펴고 접어 배치가 바뀌면 캘린더 단계를 그 배치의 시작 단계로 되돌린다.
+    // 태블릿을 돌리거나 폴더블을 펴고 접거나 배치 버튼을 눌러 배치가 바뀌면 캘린더 단계를 그 배치의 시작 단계로 되돌린다.
     val calendarState = key(initialMode) {
         rememberCollapsibleCalendarState(
             initialDate = state.selectedDate,
@@ -46,8 +53,13 @@ fun CalendarRoute(
         modifier = modifier,
         state = state,
         calendarState = calendarState,
-        isTabletLandscape = isTablet && isLandscape,
+        isSplitLayout = isSplitLayout,
         onAction = viewModel::intent,
+        onLayoutToggle = if (isTabletLandscape) {
+            { isSplitPreferred = !isSplitPreferred }
+        } else {
+            null
+        },
     )
 }
 
